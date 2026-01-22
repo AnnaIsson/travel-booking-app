@@ -1,0 +1,42 @@
+<div *ngIf="loading" class="loading-spinner">
+  <p>Loading destinations...</p>
+</div>
+
+<div *ngIf="!loading" class="destinations-container">
+  <h1 class="page-title">Explore Amazing Destinations</h1>
+  <p class="page-subtitle">Discover world-class travel packages curated just for you</p>
+
+  <div class="destinations-grid">
+    <div *ngFor="let d of destinations" class="destination-card">
+      <mat-card class="destination-header">
+        <h2 class="destination-name">{{ d.name }}</h2>
+        <p class="destination-country">{{ d.country }}</p>
+        <p class="destination-summary">{{ d.summary }}</p>
+      </mat-card>
+
+      <div *ngFor="let p of d.packages" class="package-wrapper">
+        <mat-card class="package-card">
+          <mat-card-header>
+            <mat-card-title class="package-title">{{ p.title }}</mat-card-title>
+          </mat-card-header>
+
+          <div class="image-gallery" *ngIf="p.images && p.images.length > 0">
+            <div class="gallery-grid">
+              <img *ngFor="let img of p.images" 
+                   [src]="img" 
+                   [alt]="p.title"
+                   class="gallery-thumbnail"
+                   (click)="selectImage(img)">
+            </div>
+          </div>
+
+          <mat-card-actions>
+            <button mat-raised-button color="primary" (click)="viewPackage(p.id)" class="view-btn">
+              View Details
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+</div>

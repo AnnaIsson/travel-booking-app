@@ -1,0 +1,17 @@
+/* Basic app styles and Angular Material theme placeholder */
+@import "~@angular/material/prebuilt-themes/indigo-pink.css";
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #f5f5f5;
+}
+
+.app-container {
+  padding: 16px;
+}
+
+.mat-card {
+  margin: 12px 0;
+}

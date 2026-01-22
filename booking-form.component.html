@@ -1,0 +1,93 @@
+<div class="booking-container">
+  <div class="header-section">
+    <h1 class="page-title">Confirm Your Booking</h1>
+    <p class="page-subtitle">Complete the form below to reserve your amazing travel experience</p>
+  </div>
+
+  <mat-card class="booking-card">
+    <mat-card-content class="form-content">
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="form-group">
+          <label class="field-label">Full Name *</label>
+          <mat-form-field appearance="fill" class="full">
+            <input matInput formControlName="guestName" />
+            <mat-error *ngIf="form.controls['guestName'].hasError('required') && form.controls['guestName'].touched">Name is required</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label">Email Address *</label>
+          <mat-form-field appearance="fill" class="full">
+            <input matInput formControlName="email" />
+            <mat-error *ngIf="form.controls['email'].hasError('required') && form.controls['email'].touched">Email is required</mat-error>
+            <mat-error *ngIf="form.controls['email'].hasError('email') && form.controls['email'].touched">Enter a valid email</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="field-label">Number of Travelers *</label>
+            <mat-form-field appearance="fill" class="full">
+              <input matInput type="number" formControlName="travelers" min="1" />
+            </mat-form-field>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label">Start Date *</label>
+            <mat-form-field appearance="fill" class="full">
+              <input matInput type="date" formControlName="startDate" />
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="actions-section">
+          <button mat-raised-button color="primary" type="submit" [disabled]="submitting || form.invalid" class="submit-btn">
+            <span *ngIf="!submitting">Confirm Booking</span>
+            <span *ngIf="submitting">Processing...</span>
+          </button>
+          <button mat-button routerLink="/" class="cancel-btn">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<ng-template #confirmationDialog>
+  <div class="confirmation-dialog">
+    <div class="success-icon">
+      ✓
+    </div>
+    
+    <h2 class="confirmation-title">Booking Confirmed!</h2>
+    
+    <p class="confirmation-message">
+      Your booking has been successfully confirmed and reserved.
+    </p>
+    
+    <div class="booking-details">
+      <div class="detail-item">
+        <span class="detail-label">Booking ID:</span>
+        <span class="detail-value">{{ bookingId }}</span>
+      </div>
+      <p class="detail-info">Please save this ID for your records.</p>
+    </div>
+    
+    <div class="confirmation-actions">
+      <button mat-raised-button color="primary" (click)="goHome()" class="home-btn">
+        Back to Home
+      </button>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #processingDialog>
+  <div class="processing-dialog">
+    <div class="spinner">
+      <div class="spinner-ring"></div>
+    </div>
+    <h2 class="processing-title">Processing Your Booking</h2>
+    <p class="processing-message">Please wait while we confirm your reservation...</p>
+  </div>
+</ng-template>

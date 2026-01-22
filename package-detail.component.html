@@ -1,0 +1,66 @@
+<div *ngIf="loading" class="loading-spinner">
+  <p>Loading package details...</p>
+</div>
+
+<div *ngIf="pkg" class="detail-container">
+  <div class="header-section">
+    <h1 class="package-title">{{ pkg.title }}</h1>
+  </div>
+
+  <mat-card class="main-card" *ngIf="pkg">
+    <div class="gallery" *ngIf="pkg.images && pkg.images.length > 0">
+      <div class="gallery-grid">
+        <img *ngFor="let img of pkg.images" 
+             [src]="img" 
+             [alt]="pkg.title" 
+             class="gallery-image">
+      </div>
+    </div>
+
+    <div class="info-section">
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="info-content">
+            <span class="info-label">Duration</span>
+            <span class="info-value">{{ pkg.durationDays }} Days</span>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-content">
+            <span class="info-label">Price</span>
+            <span class="info-value">{{ pkg.price | currency }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <mat-card-content class="content-section">
+      <div *ngIf="pkg.itinerary && pkg.itinerary.length > 0" class="section">
+        <h2 class="section-title">
+          Itinerary
+        </h2>
+        <ul class="itinerary-list">
+          <li *ngFor="let day of pkg.itinerary" class="itinerary-item">{{ day }}</li>
+        </ul>
+      </div>
+
+      <div *ngIf="pkg.highlights && pkg.highlights.length > 0" class="section">
+        <h2 class="section-title">
+          Highlights
+        </h2>
+        <ul class="highlights-list">
+          <li *ngFor="let h of pkg.highlights" class="highlight-item">{{ h }}</li>
+        </ul>
+      </div>
+    </mat-card-content>
+
+    <mat-card-actions class="action-section">
+      <button mat-raised-button color="primary" (click)="book()" class="book-btn">
+        Book Now
+      </button>
+      <button mat-button routerLink="/" class="back-btn">
+        Back to Destinations
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>
